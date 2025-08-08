@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fard & Sunnah Guide - Islamic Worship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #333;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+        color: #2c3e50;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+        font-size: 1.2em;
+        color: #7f8c8d;
+        margin-bottom: 20px;
+    }
+
+    .validity-notice {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3); }
+        50% { box-shadow: 0 15px 40px rgba(39, 174, 96, 0.5); }
+        100% { box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3); }
+    }
+
+    .tabs {
+        display: flex;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        margin-bottom: 30px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .tab-button {
+        flex: 1;
+        padding: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: bold;
+        color: #7f8c8d;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .tab-button:hover {
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+    }
+
+    .tab-button.active {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .tab-content {
+        display: none;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.5s ease;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+        margin-bottom: 40px;
+    }
+
+    .section-title {
+        font-size: 1.8em;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-left: 5px solid #667eea;
+        border-radius: 10px;
+    }
+
+    .acts-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .acts-box {
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .acts-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .fard-box {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+    }
+
+    .sunnah-box {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+    }
+
+    .acts-title {
+        font-size: 1.4em;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .act-item {
+        background: rgba(255, 255, 255, 0.2);
+        margin-bottom: 10px;
+        padding: 12px 15px;
+        border-radius: 8px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .act-item:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(5px);
+    }
+
+    .sources-section {
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 30px;
+    }
+
+    .source-item {
+        background: rgba(255, 255, 255, 0.1);
+        margin-bottom: 10px;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #f39c12;
+    }
+
+    .arabic-text {
+        font-family: 'Traditional Arabic', 'Amiri', serif;
+        font-size: 1.2em;
+        text-align: right;
+        direction: rtl;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        margin: 10px 0;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .toggle-section {
+        margin: 20px 0;
+    }
+
+    .toggle-button {
+        background: linear-gradient(135deg, #f39c12, #e67e22);
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+    }
+
+    .toggle-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+    }
+
+    .collapsible-content {
+        display: none;
+        margin-top: 15px;
+        padding: 20px;
+        background: rgba(52, 73, 94, 0.1);
+        border-radius: 10px;
+        border: 1px solid rgba(52, 73, 94, 0.2);
+    }
+
+    .collapsible-content.show {
+        display: block;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; max-height: 0; }
+        to { opacity: 1; max-height: 1000px; }
+    }
+
+    .validity-box {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+        text-align: center;
+        font-size: 1.1em;
+        box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .acts-container {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .tabs {
+            flex-direction: column;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+        }
+        
+        .container {
+            padding: 10px;
+        }
+    }
+
+    .bismillah {
+        text-align: center;
+        font-size: 1.5em;
+        color: #2c3e50;
+        margin: 20px 0;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        font-family: 'Traditional Arabic', 'Amiri', serif;
+        direction: rtl;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="bismillah">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </div>
+
+```
+    <div class="header">
+        <h1>🕌 Fard & Sunnah Guide</h1>
+        <p>Complete Islamic Guide for Wudu, Salah & Ghusl</p>
+        <div class="validity-notice">
+            ✅ Important: Your worship is VALID if you complete all Fard acts, even without Sunnah acts!
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="showTab('wudu')">🚿 Wudu</button>
+        <button class="tab-button" onclick="showTab('salah')">🤲 Salah</button>
+        <button class="tab-button" onclick="showTab('ghusl')">🛁 Ghusl</button>
+        <button class="tab-button" onclick="showTab('sources')">📚 Sources</button>
+    </div>
+
+    <!-- WUDU TAB -->
+    <div id="wudu" class="tab-content active">
+        <div class="section">
+            <h2 class="section-title">🚿 Wudu (Ablution)</h2>
+            
+            <div class="acts-container">
+                <div class="acts-box fard-box">
+                    <div class="acts-title">🔴 FARD (Obligatory)</div>
+                    <div class="act-item">1. Washing the face completely (hairline to chin, ear to ear)</div>
+                    <div class="act-item">2. Washing both hands and arms up to the elbows</div>
+                    <div class="act-item">3. Wiping over the head (at least 1/4 of the head)</div>
+                    <div class="act-item">4. Washing both feet up to the ankles</div>
+                </div>
+
+                <div class="acts-box sunnah-box">
+                    <div class="acts-title">🔵 SUNNAH (Recommended)</div>
+                    <div class="act-item">1. Beginning with Bismillah</div>
+                    <div class="act-item">2. Washing hands three times before starting</div>
+                    <div class="act-item">3. Rinsing mouth (Madmadah) three times</div>
+                    <div class="act-item">4. Rinsing nose (Istinshaq) three times</div>
+                    <div class="act-item">5. Washing each limb three times</div>
+                    <div class="act-item">6. Wiping the entire head</div>
+                    <div class="act-item">7. Wiping inside and outside of ears</div>
+                    <div class="act-item">8. Maintaining proper order</div>
+                    <div class="act-item">9. Continuous performance without gaps</div>
+                    <div class="act-item">10. Making dua after completion</div>
+                </div>
+            </div>
+
+            <div class="toggle-section">
+                <button class="toggle-button" onclick="toggleContent('wudu-sources')">
+                    📖 Show Quranic Evidence & Hadith
+                </button>
+                <div id="wudu-sources" class="collapsible-content">
+                    <div class="arabic-text">
+                        يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ
+                    </div>
+                    <strong>Quran 5:6:</strong> "O you who believe! When you intend to offer prayer, wash your faces and your hands up to the elbows, rub your heads, and wash your feet up to the ankles."
+                    <br><br>
+                    <strong>Hadith Sources:</strong> Sahih Bukhari, Sahih Muslim (various authentic narrations about the Prophet's ﷺ method of wudu)
+                </div>
+            </div>
+
+            <div class="validity-box">
+                ✅ Your WUDU is VALID if you complete all 4 Fard acts, even without the Sunnah acts!
+            </div>
+        </div>
+    </div>
+
+    <!-- SALAH TAB -->
+    <div id="salah" class="tab-content">
+        <div class="section">
+            <h2 class="section-title">🤲 Salah (Prayer)</h2>
+            
+            <div class="acts-container">
+                <div class="acts-box fard-box">
+                    <div class="acts-title">🔴 FARD (Obligatory)</div>
+                    <div class="act-item">1. Intention (Niyyah) in the heart</div>
+                    <div class="act-item">2. Takbiratul Ihram - opening "Allahu Akbar"</div>
+                    <div class="act-item">3. Standing (Qiyam) if able</div>
+                    <div class="act-item">4. Reciting Surah Al-Fatiha</div>
+                    <div class="act-item">5. Bowing (Ruku) with tranquility</div>
+                    <div class="act-item">6. Rising from Ruku and standing straight</div>
+                    <div class="act-item">7. Prostrating (Sujud) twice with tranquility</div>
+                    <div class="act-item">8. Sitting between two prostrations</div>
+                    <div class="act-item">9. Final sitting (Qa'dah Akhirah)</div>
+                    <div class="act-item">10. Reciting Tashahhud in final sitting</div>
+                    <div class="act-item">11. Sending blessings on the Prophet ﷺ</div>
+                    <div class="act-item">12. Tasleem - "Assalamu alaikum"</div>
+                    <div class="act-item">13. Maintaining proper sequence</div>
+                    <div class="act-item">14. Performing with tranquility</div>
+                </div>
+
+                <div class="acts-box sunnah-box">
+                    <div class="acts-title">🔵 SUNNAH (Recommended)</div>
+                    <div class="act-item">1. Reciting additional Quran after Al-Fatiha</div>
+                    <div class="act-item">2. Raising hands during takbeer</div>
+                    <div class="act-item">3. Placing right hand over left on chest</div>
+                    <div class="act-item">4. Looking at place of prostration</div>
+                    <div class="act-item">5. Saying "Ameen" after Al-Fatiha</div>
+                    <div class="act-item">6. Various dhikr during ruku and sujud</div>
+                    <div class="act-item">7. Additional duas in final sitting</div>
+                    <div class="act-item">8. Specific sitting positions</div>
+                </div>
+            </div>
+
+            <div class="toggle-section">
+                <button class="toggle-button" onclick="toggleContent('salah-sources')">
+                    📖 Show Quranic Evidence & Hadith
+                </button>
+                <div id="salah-sources" class="collapsible-content">
+                    <div class="arabic-text">
+                        وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ
+                    </div>
+                    <strong>Quran 2:43:</strong> "And establish prayer and give zakah and bow with those who bow."
+                    <br><br>
+                    <strong>Key Hadith:</strong> The Prophet ﷺ taught a man who prayed incorrectly, establishing the essential acts of prayer.
+                    <br>
+                    <strong>Sources:</strong> Sahih Bukhari, Sahih Muslim, Sunan Abu Dawud
+                </div>
+            </div>
+
+            <div class="validity-box">
+                ✅ Your SALAH is VALID if you complete all Fard acts, even without the Sunnah acts!
+            </div>
+        </div>
+    </div>
+
+    <!-- GHUSL TAB -->
+    <div id="ghusl" class="tab-content">
+        <div class="section">
+            <h2 class="section-title">🛁 Ghusl (Ritual Bath)</h2>
+            
+            <div class="acts-container">
+                <div class="acts-box fard-box">
+                    <div class="acts-title">🔴 FARD (Obligatory)</div>
+                    <div class="act-item">1. Rinsing the mouth thoroughly</div>
+                    <div class="act-item">2. Rinsing the nose thoroughly</div>
+                    <div class="act-item">3. Washing the entire body ensuring water reaches all parts</div>
+                </div>
+
+                <div class="acts-box sunnah-box">
+                    <div class="acts-title">🔵 SUNNAH (Recommended)</div>
+                    <div class="act-item">1. Beginning with Bismillah</div>
+                    <div class="act-item">2. Washing hands first</div>
+                    <div class="act-item">3. Washing private parts</div>
+                    <div class="act-item">4. Performing wudu before washing body</div>
+                    <div class="act-item">5. Pouring water over head three times</div>
+                    <div class="act-item">6. Washing right side first, then left</div>
+                    <div class="act-item">7. Rubbing body to ensure water reaches everywhere</div>
+                    <div class="act-item">8. Using clean water throughout</div>
+                </div>
+            </div>
+
+            <div class="toggle-section">
+                <button class="toggle-button" onclick="toggleContent('ghusl-sources')">
+                    📖 Show Quranic Evidence & Hadith
+                </button>
+                <div id="ghusl-sources" class="collapsible-content">
+                    <div class="arabic-text">
+                        وَإِن كُنتُمْ جُنُبًا فَاطَّهَّرُوا
+                    </div>
+                    <strong>Quran 5:6:</strong> "And if you are in a state of janabah, then purify yourselves."
+                    <br><br>
+                    <strong>Hadith:</strong> Aisha (RA) described the Prophet's ﷺ method of ghusl in detail.
+                    <br>
+                    <strong>Sources:</strong> Sahih Bukhari, Sahih Muslim
+                </div>
+            </div>
+
+            <div class="validity-box">
+                ✅ Your GHUSL is VALID if you complete all 3 Fard acts, even without the Sunnah acts!
+            </div>
+        </div>
+    </div>
+
+    <!-- SOURCES TAB -->
+    <div id="sources" class="tab-content">
+        <div class="sources-section">
+            <h2 class="section-title" style="color: white; background: rgba(255,255,255,0.1);">📚 Authentic Islamic Sources</h2>
+            
+            <h3 style="margin: 20px 0; color: #f39c12;">Primary Sources - Quran:</h3>
+            <div class="source-item">
+                <strong>Surah Al-Ma'idah (5:6)</strong> - Complete verse about ablution and purification
+            </div>
+            <div class="source-item">
+                <strong>Surah Al-Baqarah (2:43, 2:238)</strong> - Commands about establishing prayer
+            </div>
+            <div class="source-item">
+                <strong>Surah An-Nisa (4:103)</strong> - About maintaining regular prayer
+            </div>
+
+            <h3 style="margin: 20px 0; color: #f39c12;">Hadith Collections:</h3>
+            <div class="source-item">
+                <strong>Sahih Al-Bukhari</strong> - Multiple authentic hadith about wudu, salah, and ghusl methods
+            </div>
+            <div class="source-item">
+                <strong>Sahih Muslim</strong> - Comprehensive narrations about purification and prayer
+            </div>
+            <div class="source-item">
+                <strong>Sunan Abu Dawud</strong> - Detailed descriptions of worship acts
+            </div>
+            <div class="source-item">
+                <strong>Sunan At-Tirmidhi</strong> - Additional authentic narrations
+            </div>
+            <div class="source-item">
+                <strong>Sunan An-Nasa'i</strong> - Complementary hadith on worship
+            </div>
+
+            <h3 style="margin: 20px 0; color: #f39c12;">Classical Islamic Legal Sources:</h3>
+            <div class="source-item">
+                <strong>Al-Hidayah</strong> by Al-Marghinani (Hanafi School)
+            </div>
+            <div class="source-item">
+                <strong>Al-Majmu'</strong> by An-Nawawi (Shafi'i School)
+            </div>
+            <div class="source-item">
+                <strong>Al-Mughni</strong> by Ibn Qudamah (Hanbali School)
+            </div>
+            <div class="source-item">
+                <strong>Bidayat al-Mujtahid</strong> by Ibn Rushd (Comparative Fiqh)
+            </div>
+
+            <div style="background: rgba(46, 204, 113, 0.2); padding: 20px; border-radius: 10px; margin-top: 30px; border-left: 5px solid #2ecc71;">
+                <h3 style="color: #27ae60; margin-bottom: 10px;">📝 Important Note on Scholarly Differences:</h3>
+                <p>Different schools of Islamic jurisprudence (Hanafi, Maliki, Shafi'i, Hanbali) may have minor variations in categorizing some acts as fard vs. sunnah. However, the core acts mentioned in this guide are generally agreed upon by all major schools of thought.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; margin-top: 40px; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+    <p style="color: #7f8c8d; font-size: 0.9em; margin: 0;">© FFK - All Rights Reserved</p>
+</footer>
+
+<script>
+    function showTab(tabName) {
+        // Hide all tab contents
+        const tabContents = document.querySelectorAll('.tab-content');
+        tabContents.forEach(content => {
+            content.classList.remove('active');
+        });
+
+        // Remove active class from all tab buttons
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(button => {
+            button.classList.remove('active');
+        });
+
+        // Show selected tab content
+        document.getElementById(tabName).classList.add('active');
+
+        // Add active class to clicked tab button
+        event.target.classList.add('active');
+    }
+
+    function toggleContent(contentId) {
+        const content = document.getElementById(contentId);
+        const button = event.target;
+        
+        if (content.classList.contains('show')) {
+            content.classList.remove('show');
+            button.textContent = button.textContent.replace('Hide', 'Show');
+        } else {
+            content.classList.add('show');
+            button.textContent = button.textContent.replace('Show', 'Hide');
+        }
+    }
+
+    // Add smooth scrolling and interactive animations
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add hover effects to act items
+        const actItems = document.querySelectorAll('.act-item');
+        actItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0) scale(1)';
+            });
+        });
+    });
+</script>
+```
+
+</body>
+</html>
